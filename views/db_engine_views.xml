@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Database Engine Tree View -->
+    <record id="view_ptg_data_sync_db_engine_tree" model="ir.ui.view">
+        <field name="name">ptg_data_sync.db_engine.tree</field>
+        <field name="model">ptg_data_sync.db_engine</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="engine_type" />
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Database Engine Form View -->
+    <record id="view_ptg_data_sync_db_engine_form" model="ir.ui.view">
+        <field name="name">ptg_data_sync.db_engine.form</field>
+        <field name="model">ptg_data_sync.db_engine</field>
+        <field name="arch" type="xml">
+            <form string="Database Engine">
+                <header>
+                    <button name="test_connection" type="object" string="Test Connection"
+                        class="btn-primary" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="engine_type" />
+                            <field name="active" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <!-- SQL Databases: PostgreSQL, MySQL, SQL Server -->
+                        <page string="SQL Connection"
+                            attrs="{'invisible': [('engine_type', 'not in', ['postgresql', 'mysql', 'sqlserver'])]}">
+                            <group>
+                                <group>
+                                    <field name="host" required="1" />
+                                    <field name="port" />
+                                    <field name="database" required="1" />
+                                </group>
+                                <group>
+                                    <field name="username" required="1" />
+                                    <field name="password" password="True" required="1" />
+                                </group>
+                            </group>
+                            <!-- <group>
+                                <div class="alert alert-info" role="alert">
+                                    <strong>Note:</strong> Ensure pyodbc and appropriate database drivers are installed.
+                                    <ul>
+                                        <li>PostgreSQL: PostgreSQL ODBC Driver (psqlODBC)</li>
+                                        <li>MySQL: MySQL ODBC 8.0 Driver</li>
+                                        <li>SQL Server: ODBC Driver 17 for SQL Server</li>
+                                    </ul>
+                                </div>
+                            </group> -->
+                        </page>
+
+                        <!-- MongoDB Connection -->
+                        <page string="MongoDB Connection"
+                            attrs="{'invisible': [('engine_type', '!=', 'mongodb')]}">
+                            <group>
+                                <group string="Option 1: Connection String">
+                                    <field name="connection_string"
+                                        placeholder="mongodb://username:password@host:port/database" />
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Option 2: Manual Configuration">
+                                    <field name="host" />
+                                    <field name="port" />
+                                    <field name="database" />
+                                    <field name="username" />
+                                    <field name="password" password="True" />
+                                </group>
+                            </group>
+
+                        </page>
+
+                        <!-- Firestore Configuration -->
+                        <page string="Firestore Configuration"
+                            attrs="{'invisible': [('engine_type', '!=', 'firestore')]}">
+                            <field name="config_json" widget="text"
+                                placeholder='{&#10;  "type": "service_account",&#10;  "project_id": "your-project-id",&#10;  "private_key_id": "...",&#10;  "private_key": "...",&#10;  "client_email": "...",&#10;  "client_id": "...",&#10;  "auth_uri": "https://accounts.google.com/o/oauth2/auth",&#10;  "token_uri": "https://oauth2.googleapis.com/token",&#10;  "auth_provider_x509_cert_url": "...",&#10;  "client_x509_cert_url": "..."&#10;}'
+                                nolabel="1" class="o_field_text" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Database Engine Action -->
+    <record id="action_ptg_data_sync_db_engine" model="ir.actions.act_window">
+        <field name="name">Database Engines</field>
+        <field name="res_model">ptg_data_sync.db_engine</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

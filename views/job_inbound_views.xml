@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inbound Job Tree View -->
+    <record id="view_ptg_data_sync_job_inbound_tree" model="ir.ui.view">
+        <field name="name">ptg_data_sync.job_inbound.tree</field>
+        <field name="model">ptg_data_sync.job_inbound</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="engine_id" />
+                <field name="target_model_id" />
+                <field name="state" />
+                <field name="last_run" />
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Inbound Job Form View -->
+    <record id="view_ptg_data_sync_job_inbound_form" model="ir.ui.view">
+        <field name="name">ptg_data_sync.job_inbound.form</field>
+        <field name="model">ptg_data_sync.job_inbound</field>
+        <field name="arch" type="xml">
+            <form string="Inbound Sync Job">
+                <header>
+                    <button name="action_run_now" type="object" string="Run Now" class="btn-primary" />
+                    <button name="action_init_cron" type="object" string="Initialize Cron"
+                        class="btn-secondary" />
+                    <button name="action_generate_model_code" type="object"
+                        string="Generate Odoo Code" class="btn-secondary" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(base.ir_cron_act)d" type="action" class="oe_stat_button"
+                            icon="fa-clock-o" context="{'search_default_id': cron_id}"
+                            attrs="{'invisible': [('cron_id', '=', False)]}">
+                            <field name="cron_active" widget="boolean" />
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Cron</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="active" />
+                            <field name="filter_domain" />
+                            <field name="cron_id" />
+                            <field name="conversion_tag_ids" widget="many2many_tags" />
+                        </group>
+                        <group>
+                            <field name="engine_id" />
+                            <field name="target_model_id" />
+                            <field name="batch_size" />
+                            <field name="source_collection" />
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="cron_id" invisible="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items">
+                            <field name="item_ids">
+                                <tree editable="bottom">
+                                    <field name="z_order" widget="handle" />
+                                    <field name="src_field" />
+                                    <field name="dest_field" />
+                                    <field name="field_type" />
+                                    <field name="related_model"
+                                        attrs="{'invisible': [('field_type', '!=', 'many2one')], 'required': [('field_type', '=', 'many2one')]}" />
+                                    <field name="related_field"
+                                        attrs="{'invisible': [('field_type', '!=', 'many2one')]}" />
+                                    <field name="status" />
+                                    <field name="preprocess_code" optional="hide" />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Status">
+                            <group>
+                                <field name="state" readonly="1" />
+                                <field name="last_run" readonly="1" />
+                                <field name="last_error" readonly="1" widget="text" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- Inbound Job Action -->
+    <record id="action_ptg_data_sync_job_inbound" model="ir.actions.act_window">
+        <field name="name">Inbound Jobs</field>
+        <field name="res_model">ptg_data_sync.job_inbound</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Root Menu -->
+        <menuitem id="menu_ptg_data_sync_root" name="Data Sync" sequence="30" />
+        <!-- Database Engine Menu -->
+        <menuitem id="menu_ptg_data_sync_db_engine" name="Engines" parent="menu_ptg_data_sync_root"
+            action="action_ptg_data_sync_db_engine" sequence="20" />
+        <!-- Jobs Menu -->
+        <menuitem id="menu_ptg_data_sync_jobs" name="Jobs" parent="menu_ptg_data_sync_root"
+            sequence="20" />
+        <!-- Outbound Job Menu -->
+        <menuitem id="menu_ptg_data_sync_job_outbound" name="Outbound"
+            parent="menu_ptg_data_sync_jobs" action="action_ptg_data_sync_job_outbound"
+            sequence="10" />
+        <!-- Inbound Job Menu -->
+        <menuitem id="menu_ptg_data_sync_job_inbound" name="Inbound"
+            parent="menu_ptg_data_sync_jobs" action="action_ptg_data_sync_job_inbound" sequence="20" />
+    </data>
+</odoo>
